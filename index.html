@@ -33,7 +33,31 @@ const words=[
     en:"flying",
     jp:"とんでいる",
     speakJp:"とんでいる"
-  }
+  },
+  {
+  image:"images/swimming.png",
+  en:"swimming",
+  jp:"およいでいる",
+  speakJp:"およいでいる"
+},
+{
+  image:"images/singing.png",
+  en:"singing",
+  jp:"うたっている",
+  speakJp:"うたっている"
+},
+{
+  image:"images/sleeping.png",
+  en:"sleeping",
+  jp:"ねむっている",
+  speakJp:"ねむっている"
+},
+{
+  image:"images/smiling.png",
+  en:"smiling",
+  jp:"ほほえんでいる",
+  speakJp:"ほほえんでいる"
+}
 ];
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");const storageKey="phonicsFirstLetterSettingsPng";const $=id=>document.getElementById(id);let settings=loadSettings(),quizWords=[],currentIndex=0,score=0,answered=false,speechTimer=null;
 function loadSettings(){try{const saved=localStorage.getItem(storageKey),valid=words.map(x=>x.en);if(!saved)return{selectedWords:[...valid],autoPlayNext:true};const p=JSON.parse(saved),s=Array.isArray(p.selectedWords)?p.selectedWords.filter(x=>valid.includes(x)):valid;return{selectedWords:s.length?s:[...valid],autoPlayNext:p.autoPlayNext!==false}}catch{return{selectedWords:words.map(x=>x.en),autoPlayNext:true}}}
