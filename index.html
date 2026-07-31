@@ -16,7 +16,24 @@
 <main class="wrap"><div id="gameArea"><div class="top-row"><span class="badge">英検Jr. ブロンズ向け</span><button class="parent-button" id="parentButton">⚙️</button></div><h1>最初の文字ゲーム（動詞）</h1><p class="description">英語の音を聞いて、最初の文字を選ぼう。</p><div class="status-row"><div class="status-box" id="questionCount">1 / 1</div><div class="status-box" id="scoreDisplay">⭐ 0</div></div><section class="card"><div class="question-label">音を聞いてみよう</div><div class="sound-row"><button class="sound-button" id="soundButton">🔊 英語を聞く</button><button class="slow-button" id="slowButton">🐢<br>ゆっくり</button></div><div class="prompt">最初の文字はどれ？</div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><div class="answer-box" id="answerBox"><img class="answer-image" id="answerImage" alt=""><div><div class="answer-en" id="answerEn"></div><div class="answer-jp" id="answerJp"></div></div></div><button class="next-button" id="nextButton">つぎの問題へ →</button></section></div><section class="result" id="resultArea"><div class="result-icon">🎉</div><h2>よくできました！</h2><div class="result-score" id="resultScore"></div><button class="retry-button" id="retryButton">もう一度あそぶ</button></section></main>
 <script>
 const words=[
-{image:"images/restaurant.png",en:"restaurant",jp:"レストラン"},{image:"images/supermarket.png",en:"supermarket",jp:"スーパー"},{image:"images/bank.png",en:"bank",jp:"銀行"},{image:"images/hotel.png",en:"hotel",jp:"ホテル"},{image:"images/hospital.png",en:"hospital",jp:"病院"},{image:"images/store.png",en:"store",jp:"店"},{image:"images/bus-stop.png",en:"bus stop",jp:"バス停"},{image:"images/airport.png",en:"airport",jp:"空港"},{image:"images/station.png",en:"station",jp:"駅"},{image:"images/market.png",en:"market",jp:"市場"},{image:"images/park.png",en:"park",jp:"公園"},{image:"images/house.png",en:"house",jp:"家"},{image:"images/castle.png",en:"castle",jp:"城"},{image:"images/bridge.png",en:"bridge",jp:"橋"},{image:"images/library.png",en:"library",jp:"図書館"},{image:"images/school.png",en:"school",jp:"学校"},{image:"images/movie-theater.png",en:"movie theater",jp:"映画館"},{image:"images/police-station.png",en:"police station",jp:"警察署"},{image:"images/bookstore.png",en:"bookstore",jp:"本屋"},{image:"images/department-store.png",en:"department store",jp:"デパート"},{image:"images/art-museum.png",en:"art museum",jp:"美術館"},{image:"images/convenience-store.png",en:"convenience store",jp:"コンビニ"},{image:"images/fire-station.png",en:"fire station",jp:"消防署"},{image:"images/train-station.png",en:"train station",jp:"電車の駅"}
+  {
+    image:"images/dancing.png",
+    en:"dancing",
+    jp:"おどっている",
+    speakJp:"おどっている"
+  },
+  {
+    image:"images/fishing.png",
+    en:"fishing",
+    jp:"さかなつりをしている",
+    speakJp:"さかなつりをしている"
+  },
+  {
+    image:"images/flying.png",
+    en:"flying",
+    jp:"とんでいる",
+    speakJp:"とんでいる"
+  }
 ];
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");const storageKey="phonicsFirstLetterSettingsPng";const $=id=>document.getElementById(id);let settings=loadSettings(),quizWords=[],currentIndex=0,score=0,answered=false,speechTimer=null;
 function loadSettings(){try{const saved=localStorage.getItem(storageKey),valid=words.map(x=>x.en);if(!saved)return{selectedWords:[...valid],autoPlayNext:true};const p=JSON.parse(saved),s=Array.isArray(p.selectedWords)?p.selectedWords.filter(x=>valid.includes(x)):valid;return{selectedWords:s.length?s:[...valid],autoPlayNext:p.autoPlayNext!==false}}catch{return{selectedWords:words.map(x=>x.en),autoPlayNext:true}}}
